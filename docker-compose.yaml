@@ -1,0 +1,19 @@
+services:
+ catalogue:
+  build:
+   dockerfile: catalogue.Dockerfile
+  image: techaddictray/catalogue:2.0.0
+  container_name: catalogue
+  depends_on:
+  - mongodb
+ mongodb:
+  build:
+    dockerfile: mongodb.Dockerfile #it moves to the mongo directory
+  image: techaddictray/mongodb:1.0.0 # this is ==  docker build -t techaddictray/mondodb:2.0.0
+  container_name: mongodb
+
+networks:
+  default:
+   driver: bridge
+   name: roboshop
+   external: false
