@@ -1,16 +1,17 @@
 services:
- catalogue:
-  build:
-   dockerfile: catalogue.Dockerfile
-  image: techaddictray/catalogue:2.0.0
-  container_name: catalogue
-  depends_on:
-  - mongodb
- mongodb:
-  build:
-    dockerfile: mongodb.Dockerfile #it moves to the mongo directory
-  image: techaddictray/mongodb:2.0.0 # this is ==  docker build -t techaddictray/mondodb:2.0.0
-  container_name: mongodb
+  catalogue:
+    build:
+      context: ./catalogue
+      dockerfile: Dockerfile
+    image: techaddictray/catalogue:2.0.0
+    container_name: catalogue
+
+  mongodb:
+    build:
+      context: ./mongodb
+      dockerfile: Dockerfile
+    image: techaddictray/mongodb:2.0.0
+    container_name: mongodb
 
 networks:
   default:
