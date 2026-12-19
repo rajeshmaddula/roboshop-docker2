@@ -21,6 +21,8 @@ services:
       dockerfile: Dockerfile
     image: techaddictray/frontend:2.0.0
     container_name: frontend
+    ports:
+    - "80:80"
     depends_on:
     - catalogue
     - user
