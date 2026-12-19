@@ -7,4 +7,3 @@ ENV MONGO="true" \
     MONGO_URL="mongodb://mongodb:27017/catalogue"
 CMD ["node","server.js"]
 
-sudo dnf -y install dnf-plugins-core
