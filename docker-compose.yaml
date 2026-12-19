@@ -5,7 +5,29 @@ services:
       dockerfile: Dockerfile
     image: techaddictray/catalogue:2.0.0
     container_name: catalogue
+    depends_on:
+    - mongodb
+  user:
+    build:
+      context: ./user
+      dockerfile: Dockerfile
+    image: techaddictray/user:2.0.0
+    container_name: user
+    depends_on:
+    - redis
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    image: techaddictray/frontend:2.0.0
+    container_name: frontend
+    depends_on:
+    - catalogue
+    - user
 
+  redis:
+   images: redis:7
+   container_name: redis
   mongodb:
     build:
       context: ./mongodb
