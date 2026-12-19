@@ -26,7 +26,15 @@ services:
     depends_on:
     - catalogue
     - user
-
+  cart:
+    build:
+      context: ./cart
+      dockerfile: Dockerfile
+    image: techaddictray/cart:2.0.0
+    container_name: cart
+    depends_on:
+    - catalogue
+    - redis
   redis:
    image: redis:7
    container_name: redis
